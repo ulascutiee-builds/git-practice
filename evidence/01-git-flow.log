@@ -1,0 +1,176 @@
+$ git init -b main
+Initialized empty Git repository in git-practice/.git/
+[exit code: 0]
+
+$ git config user.name PhamVanKhoa
+[exit code: 0]
+
+$ git config user.email 143948261+ulascutiee-builds@users.noreply.github.com
+[exit code: 0]
+
+$ git config core.autocrlf false
+[exit code: 0]
+
+$ git add index.html .gitignore .gitattributes
+warning: in the working copy of '.gitattributes', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of '.gitignore', CRLF will be replaced by LF the next time Git touches it
+[exit code: 0]
+
+$ git commit -m 'feat: initial commit'
+[main (root-commit) 24834c8] feat: initial commit
+ 3 files changed, 70 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 .gitignore
+ create mode 100644 index.html
+[exit code: 0]
+
+$ git remote add origin https://github.com/ulascutiee-builds/git-practice.git
+[exit code: 0]
+
+$ git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To https://github.com/ulascutiee-builds/git-practice.git
+ * [new branch]      main -> main
+[exit code: 0]
+
+$ git checkout -b develop
+Switched to a new branch 'develop'
+[exit code: 0]
+
+$ git push -u origin develop
+branch 'develop' set up to track 'origin/develop'.
+remote:
+remote: Create a pull request for 'develop' on GitHub by visiting:
+remote:      https://github.com/ulascutiee-builds/git-practice/pull/new/develop
+remote:
+To https://github.com/ulascutiee-builds/git-practice.git
+ * [new branch]      develop -> develop
+[exit code: 0]
+
+$ git checkout -b feature/task-add-title
+Switched to a new branch 'feature/task-add-title'
+[exit code: 0]
+
+$ git add index.html
+[exit code: 0]
+
+$ git commit -m 'feat: add practice title'
+[feature/task-add-title 5cfe0e8] feat: add practice title
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit code: 0]
+
+$ git push -u origin feature/task-add-title
+branch 'feature/task-add-title' set up to track 'origin/feature/task-add-title'.
+remote:
+remote: Create a pull request for 'feature/task-add-title' on GitHub by visiting:
+remote:      https://github.com/ulascutiee-builds/git-practice/pull/new/feature/task-add-title
+remote:
+To https://github.com/ulascutiee-builds/git-practice.git
+ * [new branch]      feature/task-add-title -> feature/task-add-title
+[exit code: 0]
+
+$ git checkout develop
+Your branch is up to date with 'origin/develop'.
+Switched to branch 'develop'
+[exit code: 0]
+
+$ git checkout -b feature/task-add-header
+Switched to a new branch 'feature/task-add-header'
+[exit code: 0]
+
+$ git add index.html
+[exit code: 0]
+
+$ git commit -m 'feat: add SDLC and Git Flow heading'
+[feature/task-add-header d90b221] feat: add SDLC and Git Flow heading
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit code: 0]
+
+$ git push -u origin feature/task-add-header
+branch 'feature/task-add-header' set up to track 'origin/feature/task-add-header'.
+remote:
+remote: Create a pull request for 'feature/task-add-header' on GitHub by visiting:
+remote:      https://github.com/ulascutiee-builds/git-practice/pull/new/feature/task-add-header
+remote:
+To https://github.com/ulascutiee-builds/git-practice.git
+ * [new branch]      feature/task-add-header -> feature/task-add-header
+[exit code: 0]
+
+$ git checkout develop
+Your branch is up to date with 'origin/develop'.
+Switched to branch 'develop'
+[exit code: 0]
+
+$ git merge --no-ff feature/task-add-title -m 'merge: integrate practice title'
+Merge made by the 'ort' strategy.
+ index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit code: 0]
+
+$ git merge --no-ff feature/task-add-header -m 'merge: integrate SDLC and Git Flow heading'
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+[exit code: 1]
+
+$ git status --short
+UU index.html
+[exit code: 0]
+
+$ git diff --cc
+diff --cc index.html
+index d129d9d,5c8fb38..0000000
+--- a/index.html
++++ b/index.html
+@@@ -3,7 -3,7 +3,11 @@@
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+++<<<<<<< HEAD
+ +  <title>Git Practice - Buổi 1</title>
+++=======
++   <title>SDLC, Scrum &amp; Git Flow</title>
+++>>>>>>> feature/task-add-header
+    <style>
+      :root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #183047; background: #f3f6fa; }
+      * { box-sizing: border-box; }
+[exit code: 0]
+
+$ git ls-files -u
+100644 fe261679a860bd5ff65cec48dc2547367cd5700f 1	index.html
+100644 d129d9deac50289a947346d3548ebae813b7e3a2 2	index.html
+100644 5c8fb3860c151516726b6be7831b20e7806b5976 3	index.html
+[exit code: 0]
+
+$ git add index.html
+[exit code: 0]
+
+$ git commit -m 'fix: resolve title conflict by combining both features'
+[develop 4ec5305] fix: resolve title conflict by combining both features
+[exit code: 0]
+
+$ git status
+On branch develop
+Your branch is ahead of 'origin/develop' by 4 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+[exit code: 0]
+
+$ git log --graph --oneline --decorate --all
+*   4ec5305 (HEAD -> develop) fix: resolve title conflict by combining both features
+|\
+| * d90b221 (origin/feature/task-add-header, feature/task-add-header) feat: add SDLC and Git Flow heading
+* |   0d8c4b6 merge: integrate practice title
+|\ \
+| |/
+|/|
+| * 5cfe0e8 (origin/feature/task-add-title, feature/task-add-title) feat: add practice title
+|/
+* 24834c8 (origin/main, origin/develop, main) feat: initial commit
+[exit code: 0]
+
+$ git push origin develop
+To https://github.com/ulascutiee-builds/git-practice.git
+   24834c8..4ec5305  develop -> develop
+[exit code: 0]

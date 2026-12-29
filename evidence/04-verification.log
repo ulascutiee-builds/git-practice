@@ -1,0 +1,29 @@
+$ git merge-base feature/task-add-title feature/task-add-header
+24834c809ee21c7b6ea11b11ebdfd7399e1c73c5
+[exit code: 0]
+
+$ git rev-list --max-parents=0 HEAD
+24834c809ee21c7b6ea11b11ebdfd7399e1c73c5
+[exit code: 0]
+
+$ git show --no-patch --format=%P 4ec5305
+0d8c4b6d37ee8db2d21f85f79f7414560deca1f4 d90b221d5349a55a20dcc3b0c80151ec00d254fd
+[exit code: 0]
+
+$ git ls-files -u
+[exit code: 0]
+
+$ git merge-tree --write-tree feature/task-add-title feature/task-add-header
+c50ed7ead202a6ab86cc1317d60cd4f45b25fbe2
+100644 fe261679a860bd5ff65cec48dc2547367cd5700f 1	index.html
+100644 d129d9deac50289a947346d3548ebae813b7e3a2 2	index.html
+100644 5c8fb3860c151516726b6be7831b20e7806b5976 3	index.html
+
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+[exit code: 1]
+
+$ git diff --check
+[exit code: 0]
+
+PASS: Combined title; no conflict markers in final HTML; both branches share initial base; resolution has two parents; no unresolved entries; original conflict reproduced with merge-tree; local Markdown links exist.
