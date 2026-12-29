@@ -1,0 +1,19 @@
+$ git --version
+git version 2.56.0.windows.2
+[exit code: 0]
+
+$ code.cmd --version
+1.151.1
+5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+x64
+[exit code: 0]
+
+$ ssh -V
+OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2
+[exit code: 0]
+
+$ ssh-keygen -lf <public-key.pub>
+256 SHA256:1WzwZAMpA/jO6iY5w2AbwAkUEdbxhYDGtrjpcAHXbms git-practice-buoi-1 (ED25519)
+
+SSH status: Key generated locally. Public key registration and SSH connection are pending.
+Remote push/pull through existing HTTPS authentication succeeded; see Git Flow and remote-sync logs.

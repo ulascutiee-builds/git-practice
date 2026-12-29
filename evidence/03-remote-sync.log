@@ -1,0 +1,20 @@
+$ git pull --ff-only origin develop
+Already up to date.
+From https://github.com/ulascutiee-builds/git-practice
+ * branch            develop    -> FETCH_HEAD
+[exit code: 0]
+
+$ git branch -a
+* develop
+  feature/task-add-header
+  feature/task-add-title
+  main
+  remotes/origin/develop
+  remotes/origin/feature/task-add-header
+  remotes/origin/feature/task-add-title
+  remotes/origin/main
+[exit code: 0]
+
+$ git checkout -b feature/task-add-report
+Switched to a new branch 'feature/task-add-report'
+[exit code: 0]
