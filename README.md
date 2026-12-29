@@ -66,3 +66,10 @@ Minh chứng lỗi ban đầu nằm trong `evidence/01-git-flow.log`; bản ch�
 | Xử lý conflict và phân biệt merge/rebase (30%) | `docs/thuc-hanh-git-flow.md`, `docs/lenh-git.md`, commit `4ec5305` |
 
 Khóa SSH riêng tư và thông tin xác thực không thuộc nội dung bài nộp. Đường dẫn cục bộ trong log được rút gọn thành `git-practice/` để bài làm có thể đọc trên máy khác.
+
+## Kết quả bàn giao
+
+- Đã đăng ký public key và xác thực SSH với GitHub; fetch, pull và push qua SSH thành công.
+- [PR #1](https://github.com/ulascutiee-builds/git-practice/pull/1) tích hợp báo cáo và minh chứng vào `develop`.
+- [PR #2](https://github.com/ulascutiee-builds/git-practice/pull/2) đưa bản nộp đầu tiên từ `release/v1.0.0` vào `main`.
+- Các nhánh tính năng và tag phát hành được giữ lại để kiểm tra lịch sử thực hành.

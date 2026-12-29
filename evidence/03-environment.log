@@ -15,5 +15,40 @@ OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2
 $ ssh-keygen -lf <public-key.pub>
 256 SHA256:1WzwZAMpA/jO6iY5w2AbwAkUEdbxhYDGtrjpcAHXbms git-practice-buoi-1 (ED25519)
 
-SSH status: Key generated locally. Public key registration and SSH connection are pending.
+SSH status: Public key registered on GitHub account ulascutiee-builds. SSH authentication succeeded.
 Remote push/pull through existing HTTPS authentication succeeded; see Git Flow and remote-sync logs.
+
+GitHub host key checked against the official Ed25519 fingerprint:
+SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+Source: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
+
+$ ssh -T -i "$SSH_KEY_PATH" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$SSH_KNOWN_HOSTS" -p 22 git@github.com
+Hi ulascutiee-builds! You've successfully authenticated, but GitHub does not provide shell access.
+[exit code: 1]
+
+$ git config core.sshCommand [local SSH configuration: verified host key and dedicated private key]
+[exit code: 0]
+
+$ git remote set-url origin git@github.com:ulascutiee-builds/git-practice.git
+[exit code: 0]
+
+$ git fetch origin
+[exit code: 0]
+
+$ git pull --ff-only origin main
+Already up to date.
+From github.com:ulascutiee-builds/git-practice
+ * branch            main       -> FETCH_HEAD
+[exit code: 0]
+
+$ git push origin main
+Everything up-to-date
+[exit code: 0]
+
+$ git remote -v
+origin	git@github.com:ulascutiee-builds/git-practice.git (fetch)
+origin	git@github.com:ulascutiee-builds/git-practice.git (push)
+[exit code: 0]
+
+
+PASS: Git fetch, pull and push succeeded through SSH with strict host key checking enabled.
