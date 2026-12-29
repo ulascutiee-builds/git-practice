@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Practice</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #183047; background: #f3f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.65; }
+    main { max-width: 920px; margin: 48px auto; padding: 0 24px; }
+    header { padding: 32px; border-radius: 20px; color: #fff; background: #173d59; }
+    .eyebrow { letter-spacing: .12em; font-size: .8rem; text-transform: uppercase; color: #aedddc; }
+    h1 { margin: 8px 0; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.2; }
+    h2 { margin-top: 0; font-size: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 24px 0; }
+    section { background: #fff; padding: 24px; border: 1px solid #dce5ed; border-radius: 16px; }
+    section p { margin-bottom: 0; }
+    code { background: #eaf0f5; padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+    a { color: #126778; text-underline-offset: 3px; }
+    li { margin: 6px 0; }
+    footer { margin: 24px 0; font-size: .9rem; color: #526778; }
+    @media (max-width: 640px) { main { margin: 24px auto; padding: 0 16px; } .grid { grid-template-columns: 1fr; } header { padding: 24px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Thực hành Backend · Buổi 1</div>
+      <h1>Git Practice</h1>
+      <p>Quy trình SDLC, môi trường làm việc và Git Flow.</p>
+    </header>
+    <div class="grid">
+      <section>
+        <h2>Quy trình phát triển</h2>
+        <p>Yêu cầu → Phân tích → Thiết kế → Phát triển → Kiểm thử → Triển khai → Bảo trì.</p>
+      </section>
+      <section>
+        <h2>Phối hợp trong Scrum</h2>
+        <p>Thống nhất Sprint Goal, triển khai theo Sprint Backlog, kiểm tra tiến độ mỗi ngày và bàn giao Increment đạt Definition of Done.</p>
+      </section>
+    </div>
+    <section>
+      <h2>Thực hành Git Flow</h2>
+      <ol>
+        <li>Khởi tạo <code>main</code> và tạo nhánh tích hợp <code>develop</code>.</li>
+        <li>Tạo hai nhánh <code>feature/task-add-title</code> và <code>feature/task-add-header</code> từ cùng điểm gốc.</li>
+        <li>Thay đổi cùng dòng tiêu đề trên hai nhánh bằng hai nội dung khác nhau.</li>
+        <li>Merge lần lượt vào <code>develop</code>, xử lý conflict và giữ lại nội dung của cả hai nhánh.</li>
+      </ol>
+      <p>Báo cáo và hướng dẫn xem trong <a href="README.md">README</a> và thư mục <code>docs</code> của repository.</p>
+    </section>
+    <footer>Phạm Văn Khoa · Bài thực hành Buổi 1</footer>
+  </main>
+</body>
+</html>
