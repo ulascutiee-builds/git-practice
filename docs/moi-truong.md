@@ -29,7 +29,13 @@ Cặp khóa dành cho bài tập dùng thuật toán Ed25519, nhãn `git-practic
 SHA256:1WzwZAMpA/jO6iY5w2AbwAkUEdbxhYDGtrjpcAHXbms
 ```
 
-Trạng thái xác thực SSH và log kết nối được ghi tại `evidence/03-environment.log`. Các lần push ban đầu dùng HTTPS với thông tin xác thực đã có trên máy; giao thức của từng lần thực thi được thể hiện trong log.
+Public key đã được thêm vào tài khoản GitHub với tên `git-practice-buoi-1`. Kết nối SSH cổng 22 đã xác thực thành công với tài khoản `ulascutiee-builds`. Sau khi đổi remote sang `git@github.com:ulascutiee-builds/git-practice.git`, các lệnh fetch, pull và push qua SSH đều thành công.
+
+Log kết nối được ghi tại `evidence/03-environment.log`. Các lần push ban đầu dùng HTTPS với thông tin xác thực đã có trên máy; các thao tác sau khi cấu hình SSH sử dụng khóa riêng dành cho bài tập. Giao thức của từng lần thực thi được thể hiện trong log.
+
+Host key Ed25519 của GitHub đã được đối chiếu với [fingerprint do GitHub công bố](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). Cấu hình riêng của repository bật kiểm tra host key nghiêm ngặt và chỉ sử dụng khóa đã chọn.
+
+Để sử dụng từ một máy khác, cần cấu hình khóa SSH của chính máy đó hoặc clone qua HTTPS. Khóa riêng và cấu hình chứa đường dẫn cục bộ không được đóng gói trong bài nộp.
 
 Ví dụ tạo khóa trên một máy mới, sau khi chọn đường dẫn lưu phù hợp và kiểm tra không ghi đè khóa cũ:
 
